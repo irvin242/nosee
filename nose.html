@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Hola…</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #333;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        max-width: 460px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        animation: fadeIn 1s ease;
+    }
+
+    h1 { color: #ff5e78; }
+
+    p {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    button, a.whatsapp {
+        margin: 8px;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 30px;
+        background: #ff5e78;
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    button:hover, a.whatsapp:hover {
+        transform: scale(1.1);
+        background: #ff2f5b;
+    }
+
+    .secondary {
+        background: #aaa;
+    }
+
+    .secondary:hover {
+        background: #888;
+    }
+
+    .page { display: none; }
+    .active { display: block; }
+
+    .respuesta {
+        margin-top: 15px;
+        font-weight: bold;
+        color: #444;
+        display: none;
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 20px;
+        animation: float 5s linear infinite;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(30px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes float {
+        from {bottom: -20px; opacity: 1;}
+        to {bottom: 110%; opacity: 0;}
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <!-- Página 1 -->
+    <div id="page1" class="page active">
+        <h1>Hola…</h1>
+        <p>
+            No sé si esto te saque una sonrisa  
+            o mínimo un “qué pedo con este wey” 😅  
+            pero quería decirte algo.
+        </p>
+        <button onclick="goToPage(2)">Siguiente 👉</button>
+    </div>
+
+    <!-- Página 2 -->
+    <div id="page2" class="page">
+        <h1>La neta</h1>
+        <p>
+            Desde que te vi algo me llamó la atención.  
+            No vengo a prometer nada raro,  
+            solo me gustaría conocerte poco a poco.
+        </p>
+        <button onclick="goToPage(3)">Siguiente 👉</button>
+    </div>
+
+    <!-- Página 3 -->
+    <div id="page3" class="page">
+        <h1>Algo bonito</h1>
+        <p style="font-style: italic; color:#555;">
+            No te escribo para prometerte el cielo,<br>
+            ni para decir que sin ti me muero.<br>
+            Te escribo porque a veces alguien aparece,<br>
+            y sin hacer ruido… se queda en tu pensamiento.
+        </p>
+        <button onclick="goToPage(4)">Último 👉</button>
+    </div>
+
+    <!-- Página 4 -->
+    <div id="page4" class="page">
+        <h1>¿Te late un café?</h1>
+        <p>
+            Sin presión, sin compromiso raro.  
+            Solo café y plática tranqui ☕🙂
+        </p>
+
+        <button onclick="responder('si')">Sí 💗</button>
+        <button onclick="responder('talvez')" class="secondary">Tal vez 🤔</button>
+        <button onclick="responder('no')" class="secondary">No 😅</button>
+
+        <div id="respuesta" class="respuesta"></div>
+
+        <!-- Botón WhatsApp (oculto al inicio) -->
+        <a id="btnWhats" class="whatsapp" 
+           href="https://wa.me/5215618674816?text=Hola%20vi%20tu%20p%C3%A1gina%20y%20me%20lat%C3%B3%20lo%20del%20caf%C3%A9%20%F0%9F%98%85"
+           target="_blank" 
+           style="display:none;">
+           Escríbeme por WhatsApp 📲
+        </a>
+    </div>
+
+</div>
+
+<script>
+function goToPage(num) {
+    let pages = document.querySelectorAll(".page");
+    pages.forEach(p => p.classList.remove("active"));
+    document.getElementById("page" + num).classList.add("active");
+}
+
+function responder(opcion) {
+    let r = document.getElementById("respuesta");
+    let w = document.getElementById("btnWhats");
+    r.style.display = "block";
+    w.style.display = "none";
+
+    if (opcion === "si") {
+        r.innerHTML = "Prometo buen café y cero incomodidad. Me late 😌☕";
+        w.style.display = "inline-block";
+        corazones();
+    } else if (opcion === "talvez") {
+        r.innerHTML = "Va, cuando te sientas cómoda. Sin prisa 🙂";
+    } else {
+        r.innerHTML = "Todo bien, gracias por leer hasta aquí. Que tengas bonito día ✨";
+    }
+}
+
+function corazones() {
+    for (let i = 0; i < 15; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
